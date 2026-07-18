@@ -1,0 +1,176 @@
+/* =====================================================
+   ProfileSheet — Instagram-style slide-up account panel
+   ===================================================== */
+
+/* Backdrop */
+.ps-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 200;
+  animation: ps-fade-in 220ms ease forwards;
+}
+
+/* Sheet container */
+.ps-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 201;
+  background: #1c1c1e;
+  border-radius: 14px 14px 0 0;
+  padding: 0 0 env(safe-area-inset-bottom, 16px);
+  animation: ps-slide-up 300ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* Drag pill */
+.ps-pill {
+  width: 36px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  margin: 10px auto 0;
+}
+
+/* Identity (avatar + name) */
+.ps-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 20px 16px;
+}
+
+.ps-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.ps-identity-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.ps-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f5f5f5;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ps-role {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0;
+}
+
+/* Divider */
+.ps-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 20px;
+}
+
+/* Actions list */
+.ps-actions {
+  list-style: none;
+  margin: 0;
+  padding: 8px 12px;
+}
+
+/* Individual action button */
+.ps-action {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background 140ms ease;
+  font-size: 15px;
+  font-weight: 500;
+  color: #f5f5f5;
+  text-align: left;
+}
+
+.ps-action:hover,
+.ps-action:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+.ps-action:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ps-action--logout {
+  color: #ff453a;
+}
+
+.ps-action--logout:hover,
+.ps-action--logout:focus-visible {
+  background: rgba(255, 69, 58, 0.12);
+}
+
+.ps-action-icon {
+  flex-shrink: 0;
+}
+
+/* Cancel button */
+.ps-cancel {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 4px 12px 16px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 10px;
+  color: #f5f5f5;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 140ms ease;
+  letter-spacing: 0.01em;
+}
+
+.ps-cancel:hover,
+.ps-cancel:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+.ps-cancel:active {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ---- Animations ---- */
+@keyframes ps-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes ps-slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0);    }
+}
